@@ -1,0 +1,27 @@
+```mermaid
+sequenceDiagram
+    participant User as ユーザ
+    participant Teams as Teams
+    participant Mail as Gmail(Outlook)
+    participant Flow as Power Automate
+    participant Agent as Copilot Studio エージェント
+    participant Excel as Excel(ユーザ問い合わせシート)
+
+    Mail-->>Flow: メール受信トリガー
+    Flow->>Teams: アダプティブカード投稿（「サポートが必要」ボタン付き）
+    Teams-->>User: 問い合わせ通知
+
+    alt 
+        User->>Teams: 「サポートが必要」ボタン押下
+        Teams-->>Flow: ボタン押下イベント通知
+        Flow->>Agent: 問い合わせ本文を送信（名詞抽出プロンプト）
+        Agent-->>Flow: 名詞配列を返却
+
+        Flow->>Excel: 名詞配列をもとにn個以上一致する事例をフィルタリング
+        Excel-->>Flow: フィルタリングされた問い合わせ事例リスト
+
+        note over Flow,Teams: Slackでのやり取りを含む
+        Flow->>Teams: アダプティブカードで事例リストを再投稿
+        Teams->>User: 過去事例提示
+    end
+```
