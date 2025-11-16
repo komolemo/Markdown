@@ -1,0 +1,30 @@
+```mermaid
+sequenceDiagram
+    participant user
+    participant Teams
+    participant Automate
+    participant Excel(ToDo_sheet)
+    participant Excel(review_sheet)
+    participant Excel(Diary)
+    participant .Loop
+
+    Teams->>user: 振り返り通知（アダプティブカード）
+    user->>Teams: 振り返り開始ボタン押下
+    Teams->>Automate: トリガー実行
+
+    Automate->>Excel(ToDo_sheet): 当日完了タスク抽出条件入力
+    Excel(ToDo_sheet)->>Automate: 当日完了タスク出力
+    Automate->>Excel(review_sheet): 評価シートを作成
+
+    Automate->>user: 評価シートURLをTeamsで送信
+    user->>Excel(review_sheet): 振り返り記入
+    user->>Teams: 振り返り提出ボタン押下
+    Teams->>Automate: 提出トリガー
+
+    Automate->>Excel(review_sheet): 評価内容取得を命令
+    Excel(review_sheet)->>Automate: 評価内容を出力
+    Automate->>Excel(ToDo_sheet): review列に評価内容反映
+    Automate->>Excel(Diary): 日報を生成
+    Automate->>user: markdown形式で日報投稿
+    user->>.Loop: 投稿された日報を追加
+```
